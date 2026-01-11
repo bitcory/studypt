@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Between Soul: 프롬프트 해부학 | AI 시대, 기술 너머의 당신을 발견하는 법</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Dark Theme Base */
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --bg-elevated: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: #c0c0c0;
+            --text-muted: #888888;
+
+            /* Memphis Colors - Vibrant */
+            --memphis-pink: #FF6B9D;
+            --memphis-yellow: #FFD93D;
+            --memphis-blue: #4ECDC4;
+            --memphis-purple: #A855F7;
+            --memphis-orange: #FF8C42;
+            --memphis-green: #6BCB77;
+            --memphis-red: #FF6B6B;
+            --memphis-cyan: #00D4FF;
+
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-2xl: 4rem;
+
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 50%;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        /* ========== MEMPHIS DECORATIONS ========== */
+        .memphis-dots {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(circle, var(--memphis-pink) 2px, transparent 2px),
+                radial-gradient(circle, var(--memphis-yellow) 2px, transparent 2px),
+                radial-gradient(circle, var(--memphis-blue) 2px, transparent 2px);
+            background-size: 80px 80px, 60px 60px, 100px 100px;
+            background-position: 0 0, 30px 30px, 60px 60px;
+            opacity: 0.03;
+        }
+
+        .memphis-shape {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.08;
+        }
+
+        .shape-1 {
+            top: 10%;
+            left: 5%;
+            width: 120px;
+            height: 120px;
+            border: 6px solid var(--memphis-pink);
+            border-radius: 50%;
+        }
+
+        .shape-2 {
+            top: 30%;
+            right: 8%;
+            width: 0;
+            height: 0;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 86px solid var(--memphis-yellow);
+        }
+
+        .shape-3 {
+            bottom: 20%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            background: var(--memphis-blue);
+            transform: rotate(15deg);
+        }
+
+        .shape-4 {
+            bottom: 40%;
+            right: 5%;
+            width: 100px;
+            height: 100px;
+            border: 6px solid var(--memphis-purple);
+            border-radius: 50%;
+        }
+
+        .shape-5 {
+            top: 60%;
+            left: 3%;
+            width: 60px;
+            height: 60px;
+            background: var(--memphis-orange);
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+
+        /* ========== NAVIGATION ========== */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 100vh;
+            background: var(--bg-card);
+            border-right: 3px solid var(--memphis-pink);
+            overflow-y: auto;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: var(--space-lg);
+            background: linear-gradient(135deg, var(--memphis-pink) 0%, var(--memphis-purple) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-header::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: var(--memphis-yellow);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .sidebar-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 20%;
+            width: 40px;
+            height: 40px;
+            background: var(--memphis-blue);
+            transform: rotate(45deg);
+            opacity: 0.3;
+        }
+
+        .logo {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+        }
+
+        .logo-subtitle {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.9);
+            margin-top: 4px;
+        }
+
+        .nav-content {
+            padding: var(--space-md);
+        }
+
+        .nav-section {
+            margin-bottom: var(--space-lg);
+        }
+
+        .nav-section-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--memphis-yellow);
+            padding: var(--space-xs) var(--space-sm);
+            margin-bottom: var(--space-xs);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .nav-section-title::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: var(--memphis-yellow);
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-sm);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--text-primary);
+            border-left-color: var(--memphis-blue);
+        }
+
+        .nav-item.active {
+            background: rgba(255,107,157,0.15);
+            color: var(--memphis-pink);
+            border-left-color: var(--memphis-pink);
+        }
+
+        .nav-item i {
+            width: 20px;
+            height: 20px;
+        }
+
+        .nav-part {
+            margin-bottom: var(--space-xs);
+        }
+
+        .nav-part-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .nav-part-header:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .part-indicator {
+            width: 24px;
+            height: 24px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--bg-dark);
+            flex-shrink: 0;
+        }
+
+        .nav-part-chapters {
+            padding-left: calc(var(--space-lg) + var(--space-sm));
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .nav-part.expanded .nav-part-chapters {
+            max-height: 400px;
+        }
+
+        .nav-chapter {
+            padding: var(--space-xs) var(--space-sm);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            border-left: 2px solid transparent;
+        }
+
+        .nav-chapter:hover {
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.03);
+            border-left-color: var(--memphis-cyan);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main {
+            margin-left: 300px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-2xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(255,107,157,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(78,205,196,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(168,85,247,0.1) 0%, transparent 50%);
+        }
+
+        .hero-shapes {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .hero-shape {
+            position: absolute;
+            opacity: 0.15;
+        }
+
+        .hero-shape-1 {
+            top: 15%;
+            left: 10%;
+            width: 150px;
+            height: 150px;
+            border: 8px solid var(--memphis-pink);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-shape-2 {
+            top: 20%;
+            right: 15%;
+            width: 100px;
+            height: 100px;
+            background: var(--memphis-yellow);
+            transform: rotate(15deg);
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .hero-shape-3 {
+            bottom: 20%;
+            left: 15%;
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 104px solid var(--memphis-blue);
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .hero-shape-4 {
+            bottom: 25%;
+            right: 10%;
+            width: 80px;
+            height: 80px;
+            background: var(--memphis-purple);
+            border-radius: 50%;
+            animation: float 5s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-xs) var(--space-md);
+            background: var(--bg-card);
+            border: 2px solid var(--memphis-pink);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--memphis-pink);
+            margin-bottom: var(--space-lg);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: var(--space-md);
+            position: relative;
+        }
+
+        .hero-title .line1 {
+            display: block;
+            background: linear-gradient(135deg, var(--memphis-pink) 0%, var(--memphis-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title .line2 {
+            display: block;
+            color: var(--text-primary);
+            font-size: 0.5em;
+            margin-top: var(--space-sm);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-xl);
+            font-weight: 300;
+        }
+
+        .hero-author {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--bg-elevated);
+        }
+
+        .author-avatar {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--memphis-yellow) 0%, var(--memphis-orange) 100%);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--bg-dark);
+        }
+
+        .author-info {
+            text-align: left;
+        }
+
+        .author-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .author-role {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== SECTIONS ========== */
+        .section {
+            padding: var(--space-2xl);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: var(--space-xl);
+            text-align: center;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-xs) var(--space-md);
+            background: var(--bg-card);
+            border: 2px solid var(--memphis-blue);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--memphis-blue);
+            margin-bottom: var(--space-md);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: var(--space-sm);
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* ========== PART HEADER ========== */
+        .part-header {
+            padding: var(--space-2xl) var(--space-lg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid;
+            border-bottom: 4px solid;
+        }
+
+        .part-header.part-1 { border-color: var(--memphis-pink); }
+        .part-header.part-2 { border-color: var(--memphis-blue); }
+        .part-header.part-3 { border-color: var(--memphis-yellow); }
+        .part-header.part-4 { border-color: var(--memphis-purple); }
+        .part-header.part-5 { border-color: var(--memphis-green); }
+
+        .part-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.05;
+        }
+
+        .part-header.part-1::before { background: var(--memphis-pink); }
+        .part-header.part-2::before { background: var(--memphis-blue); }
+        .part-header.part-3::before { background: var(--memphis-yellow); }
+        .part-header.part-4::before { background: var(--memphis-purple); }
+        .part-header.part-5::before { background: var(--memphis-green); }
+
+        .part-label {
+            display: inline-block;
+            padding: var(--space-xs) var(--space-md);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: var(--space-md);
+            color: var(--bg-dark);
+        }
+
+        .part-1 .part-label { background: var(--memphis-pink); }
+        .part-2 .part-label { background: var(--memphis-blue); }
+        .part-3 .part-label { background: var(--memphis-yellow); }
+        .part-4 .part-label { background: var(--memphis-purple); }
+        .part-5 .part-label { background: var(--memphis-green); }
+
+        .part-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 900;
+            margin-bottom: var(--space-sm);
+        }
+
+        .part-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        /* ========== CHAPTER ========== */
+        .chapter {
+            padding: var(--space-2xl);
+            border-bottom: 1px solid var(--bg-elevated);
+        }
+
+        .chapter-header {
+            max-width: 900px;
+            margin: 0 auto var(--space-xl);
+        }
+
+        .chapter-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--memphis-pink) 0%, var(--memphis-purple) 100%);
+            border-radius: var(--radius-md);
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: var(--space-md);
+            box-shadow: 4px 4px 0 var(--memphis-yellow);
+        }
+
+        .chapter-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: var(--space-xs);
+            line-height: 1.3;
+        }
+
+        .chapter-subtitle {
+            font-size: 1.1rem;
+            color: var(--memphis-pink);
+            font-weight: 500;
+        }
+
+        .chapter-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .chapter-content p {
+            margin-bottom: var(--space-md);
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+        }
+
+        .chapter-content strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* ========== CARDS ========== */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            border: 2px solid var(--bg-elevated);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--memphis-pink);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .card-icon::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: inherit;
+            transform: translate(4px, 4px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .card-icon.pink { background: var(--memphis-pink); }
+        .card-icon.blue { background: var(--memphis-blue); }
+        .card-icon.yellow { background: var(--memphis-yellow); }
+        .card-icon.purple { background: var(--memphis-purple); }
+        .card-icon.green { background: var(--memphis-green); }
+        .card-icon.orange { background: var(--memphis-orange); }
+
+        .card-icon i {
+            color: var(--bg-dark);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== QUOTE BOX ========== */
+        .quote-box {
+            position: relative;
+            padding: var(--space-lg) var(--space-lg) var(--space-lg) var(--space-xl);
+            background: var(--bg-elevated);
+            border-radius: var(--radius-lg);
+            margin: var(--space-lg) 0;
+            border-left: 6px solid var(--memphis-pink);
+        }
+
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: var(--space-sm);
+            left: var(--space-md);
+            font-size: 4rem;
+            font-family: Georgia, serif;
+            color: var(--memphis-pink);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .quote-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text-primary);
+            margin-bottom: var(--space-sm);
+            line-height: 1.7;
+        }
+
+        .quote-author {
+            font-size: 0.9rem;
+            color: var(--memphis-pink);
+            font-weight: 600;
+        }
+
+        /* ========== KEY POINT ========== */
+        .key-point {
+            display: flex;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            margin: var(--space-md) 0;
+            border: 2px solid var(--bg-elevated);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .key-point::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--memphis-blue);
+        }
+
+        .key-point-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--memphis-blue);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .key-point-icon i {
+            color: var(--bg-dark);
+            width: 20px;
+            height: 20px;
+        }
+
+        .key-point h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .key-point p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin: 0 !important;
+        }
+
+        /* ========== GRID CARDS ========== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+
+        .mini-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            border: 2px solid var(--bg-elevated);
+            transition: all 0.3s ease;
+        }
+
+        .mini-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .mini-card.highlight-green {
+            border-color: var(--memphis-green);
+        }
+
+        .mini-card.highlight-red {
+            border-color: var(--memphis-red);
+        }
+
+        .mini-card h4 {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+        }
+
+        .mini-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: var(--space-sm) !important;
+        }
+
+        .mini-card code {
+            display: block;
+            background: var(--bg-dark);
+            padding: var(--space-sm);
+            border-radius: var(--radius-sm);
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.85rem;
+            color: var(--memphis-cyan);
+        }
+
+        /* ========== SUMMARY BOX ========== */
+        .summary-box {
+            background: linear-gradient(135deg, rgba(78,205,196,0.1) 0%, rgba(107,203,119,0.1) 100%);
+            border: 2px solid var(--memphis-blue);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+
+        .summary-title {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--memphis-blue);
+            margin-bottom: var(--space-md);
+        }
+
+        .summary-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            padding-left: var(--space-md);
+            border-left: 3px solid var(--memphis-green);
+        }
+
+        /* ========== MISSION BOX ========== */
+        .mission-box {
+            background: linear-gradient(135deg, rgba(255,217,61,0.1) 0%, rgba(255,140,66,0.1) 100%);
+            border: 2px solid var(--memphis-yellow);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin: var(--space-lg) 0;
+        }
+
+        .mission-title {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--memphis-yellow);
+            margin-bottom: var(--space-md);
+        }
+
+        .mission-list {
+            list-style: none;
+            counter-reset: mission;
+        }
+
+        .mission-list li {
+            counter-increment: mission;
+            padding: var(--space-sm) 0 var(--space-sm) var(--space-xl);
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .mission-list li::before {
+            content: counter(mission);
+            position: absolute;
+            left: 0;
+            top: var(--space-sm);
+            width: 24px;
+            height: 24px;
+            background: var(--memphis-orange);
+            border-radius: 50%;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-dark);
+        }
+
+        /* ========== PROMPT BOX ========== */
+        .prompt-box {
+            background: var(--bg-dark);
+            border: 2px solid var(--memphis-purple);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin: var(--space-md) 0;
+        }
+
+        .prompt-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-card);
+            border-bottom: 2px solid var(--memphis-purple);
+        }
+
+        .prompt-label {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--memphis-purple);
+        }
+
+        .prompt-copy {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-xs) var(--space-sm);
+            background: var(--memphis-purple);
+            border: none;
+            border-radius: var(--radius-sm);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .prompt-copy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(168,85,247,0.4);
+        }
+
+        .prompt-body {
+            padding: var(--space-md);
+        }
+
+        .prompt-text {
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.9rem;
+            color: var(--memphis-cyan);
+            line-height: 1.7;
+            word-break: break-all;
+        }
+
+        /* ========== PROCESS STEPS ========== */
+        .process-steps {
+            margin: var(--space-lg) 0;
+        }
+
+        .step {
+            display: flex;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-sm);
+            border: 2px solid var(--bg-elevated);
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            border-color: var(--memphis-pink);
+            transform: translateX(8px);
+        }
+
+        .step-num {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--memphis-pink) 0%, var(--memphis-purple) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .step h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .step p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin: 0 !important;
+        }
+
+        /* ========== ANATOMY GRID ========== */
+        .anatomy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+
+        .anatomy-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            border: 2px solid var(--bg-elevated);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .anatomy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--memphis-pink), var(--memphis-purple));
+        }
+
+        .anatomy-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .anatomy-card h4 {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+        }
+
+        .anatomy-tag {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            background: var(--memphis-pink);
+            color: var(--bg-dark);
+            border-radius: 50px;
+            font-weight: 700;
+        }
+
+        .anatomy-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: var(--space-sm) !important;
+            line-height: 1.6;
+        }
+
+        .anatomy-example {
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.8rem;
+            color: var(--memphis-cyan);
+            background: var(--bg-dark);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-sm);
+            display: inline-block;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            padding: var(--space-2xl);
+            text-align: center;
+            background: var(--bg-card);
+            border-top: 4px solid var(--memphis-pink);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--memphis-pink) 0%, transparent 70%);
+            opacity: 0.1;
+        }
+
+        .footer-brand {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--memphis-pink) 0%, var(--memphis-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--memphis-pink);
+        }
+
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== MOBILE TOGGLE ========== */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: var(--space-md);
+            left: var(--space-md);
+            z-index: 1001;
+            width: 48px;
+            height: 48px;
+            background: var(--memphis-pink);
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 4px 4px 0 var(--memphis-yellow);
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--memphis-pink);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--memphis-purple);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .section, .chapter {
+                padding: var(--space-lg);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-author {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .author-info {
+                text-align: center;
+            }
+
+            .anatomy-grid, .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .key-point {
+                flex-direction: column;
+            }
+
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Memphis Background Elements -->
+    <div class="memphis-dots"></div>
+    <div class="memphis-shape shape-1"></div>
+    <div class="memphis-shape shape-2"></div>
+    <div class="memphis-shape shape-3"></div>
+    <div class="memphis-shape shape-4"></div>
+    <div class="memphis-shape shape-5"></div>
+
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" onclick="toggleSidebar()">
+        <i data-lucide="menu" style="width: 24px; height: 24px;"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-title">Between Soul</div>
+                <div class="logo-subtitle">프롬프트 해부학</div>
+            </div>
+        </div>
+
+        <div class="nav-content">
+            <div class="nav-section">
+                <div class="nav-section-title">시작하기</div>
+                <a href="#hero" class="nav-item active">
+                    <i data-lucide="home"></i>
+                    <span>홈</span>
+                </a>
+                <a href="#author" class="nav-item">
+                    <i data-lucide="user"></i>
+                    <span>작가 소개</span>
+                </a>
+                <a href="#prologue" class="nav-item">
+                    <i data-lucide="book-open"></i>
+                    <span>프롤로그</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">목차</div>
+
+                <!-- Part 1 -->
+                <div class="nav-part expanded" id="navPart1">
+                    <div class="nav-part-header" onclick="togglePart('navPart1')">
+                        <div class="part-indicator" style="background: var(--memphis-pink);">1</div>
+                        <span>창작의 뿌리</span>
+                    </div>
+                    <div class="nav-part-chapters">
+                        <div class="nav-chapter" onclick="goTo('ch1')">Ch.1 주입식 교육이 지워버린 것들</div>
+                        <div class="nav-chapter" onclick="goTo('ch2')">Ch.2 타인의 인정 vs 자기 인정</div>
+                        <div class="nav-chapter" onclick="goTo('ch3')">Ch.3 AI는 위협인가, 파트너인가</div>
+                        <div class="nav-chapter" onclick="goTo('ch4')">Ch.4 레퍼런스의 진실</div>
+                    </div>
+                </div>
+
+                <!-- Part 2 -->
+                <div class="nav-part" id="navPart2">
+                    <div class="nav-part-header" onclick="togglePart('navPart2')">
+                        <div class="part-indicator" style="background: var(--memphis-blue);">2</div>
+                        <span>나를 발견하는 여정</span>
+                    </div>
+                    <div class="nav-part-chapters">
+                        <div class="nav-chapter" onclick="goTo('ch5')">Ch.5 무의식의 힘을 믿어라</div>
+                        <div class="nav-chapter" onclick="goTo('ch6')">Ch.6 7단계 창작 프로세스</div>
+                        <div class="nav-chapter" onclick="goTo('ch7')">Ch.7 나만의 시각 라이브러리</div>
+                    </div>
+                </div>
+
+                <!-- Part 3 -->
+                <div class="nav-part" id="navPart3">
+                    <div class="nav-part-header" onclick="togglePart('navPart3')">
+                        <div class="part-indicator" style="background: var(--memphis-yellow);">3</div>
+                        <span>프롬프트의 기초</span>
+                    </div>
+                    <div class="nav-part-chapters">
+                        <div class="nav-chapter" onclick="goTo('ch8')">Ch.8 나노바나나 시작하기</div>
+                        <div class="nav-chapter" onclick="goTo('ch9')">Ch.9 프롬프트 해부학</div>
+                        <div class="nav-chapter" onclick="goTo('ch10')">Ch.10 나만의 프롬프트 사전</div>
+                    </div>
+                </div>
+
+                <!-- Part 4 -->
+                <div class="nav-part" id="navPart4">
+                    <div class="nav-part-header" onclick="togglePart('navPart4')">
+                        <div class="part-indicator" style="background: var(--memphis-purple);">4</div>
+                        <span>실전 프로젝트</span>
+                    </div>
+                    <div class="nav-part-chapters">
+                        <div class="nav-chapter" onclick="goTo('ch11')">Ch.11 개인 시리즈</div>
+                        <div class="nav-chapter" onclick="goTo('ch12')">Ch.12 기술 너머의 사람</div>
+                        <div class="nav-chapter" onclick="goTo('ch13')">Ch.13 나만의 스토리보드</div>
+                    </div>
+                </div>
+
+                <!-- Part 5 -->
+                <div class="nav-part" id="navPart5">
+                    <div class="nav-part-header" onclick="togglePart('navPart5')">
+                        <div class="part-indicator" style="background: var(--memphis-green);">5</div>
+                        <span>Between Soul</span>
+                    </div>
+                    <div class="nav-part-chapters">
+                        <div class="nav-chapter" onclick="goTo('ch14')">Ch.14 도구는 변하지만, 시선은 남는다</div>
+                        <div class="nav-chapter" onclick="goTo('ch15')">Ch.15 계속되는 실험과 연대</div>
+                        <div class="nav-chapter" onclick="goTo('epilogue')">에필로그</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">부록</div>
+                <a href="#appendix" class="nav-item">
+                    <i data-lucide="flask-conical"></i>
+                    <span>배네 프롬프트 랩</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-shapes">
+                <div class="hero-shape hero-shape-1"></div>
+                <div class="hero-shape hero-shape-2"></div>
+                <div class="hero-shape hero-shape-3"></div>
+                <div class="hero-shape hero-shape-4"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
+                    AI 시대의 창작 가이드
+                </div>
+                <h1 class="hero-title">
+                    <span class="line1">Between Soul</span>
+                    <span class="line2">프롬프트 해부학</span>
+                </h1>
+                <p class="hero-subtitle">AI 시대, 기술 너머의 당신을 발견하는 법</p>
+                <div class="hero-author">
+                    <div class="author-avatar">B</div>
+                    <div class="author-info">
+                        <div class="author-name">박민지 (Baene)</div>
+                        <div class="author-role">AI Art Director · Founder of Baene</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Author Section -->
+        <section class="section" id="author">
+            <div class="section-header">
+                <div class="section-tag">
+                    <i data-lucide="user" style="width: 16px; height: 16px;"></i>
+                    ABOUT
+                </div>
+                <h2 class="section-title">작가 소개</h2>
+                <p class="section-desc">기술과 영혼 사이, 그 틈을 연구합니다</p>
+            </div>
+
+            <div class="card">
+                <div class="quote-box">
+                    <p class="quote-text">가장 완벽한 기술은, 가장 인간적인 온기를 품고 있다.</p>
+                    <p class="quote-author">— 박민지 (Baene)</p>
+                </div>
+
+                <p>안녕하세요, 제주에 살며 AI로 사진과 영상을 만들고 글을 쓰는 <strong>박민지(Baene)</strong>입니다.</p>
+
+                <p>오랜 기간 패션업에 종사했지만, 두 아이를 출산하며 5년 넘게 가정주부로 지내던 때였습니다. 멈춰버린 것 같은 제 시간을 다시 움직이게 한 건 아이의 한마디였습니다.</p>
+
+                <p><strong>"엄마, 나도 저런 거 만들어 보고 싶어."</strong></p>
+
+                <p>저는 이 경험을 통해 깨달았어요. <strong>AI는 인간을 대체하는 도구가 아니라, 인간의 내면을 비추는 '거울'</strong>이라는 것을요.</p>
+            </div>
+
+            <div class="anatomy-grid">
+                <div class="anatomy-card">
+                    <h4>
+                        <i data-lucide="palette" style="width: 20px; height: 20px; color: var(--memphis-pink);"></i>
+                        AI Art Director
+                    </h4>
+                    <p>패션, 뷰티 분야 비주얼 컨셉 기획 및 다수의 브랜드와 협업</p>
+                </div>
+                <div class="anatomy-card">
+                    <h4>
+                        <i data-lucide="building-2" style="width: 20px; height: 20px; color: var(--memphis-blue);"></i>
+                        Founder of Baene
+                    </h4>
+                    <p>AI 프롬프트 가이드 및 아트워크 플랫폼 운영</p>
+                </div>
+                <div class="anatomy-card">
+                    <h4>
+                        <i data-lucide="pen-tool" style="width: 20px; height: 20px; color: var(--memphis-yellow);"></i>
+                        Writer
+                    </h4>
+                    <p>《프롬프트 해부학》, 《AI 인터뷰》 등 콘텐츠 발행</p>
+                </div>
+                <div class="anatomy-card">
+                    <h4>
+                        <i data-lucide="microscope" style="width: 20px; height: 20px; color: var(--memphis-purple);"></i>
+                        Researcher
+                    </h4>
+                    <p>'프롬프트 해부학' 창시, AI 이미지의 인문학적 연구</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prologue -->
+        <section class="section" id="prologue">
+            <div class="section-header">
+                <div class="section-tag">
+                    <i data-lucide="book-open" style="width: 16px; height: 16px;"></i>
+                    PROLOGUE
+                </div>
+                <h2 class="section-title">프롤로그</h2>
+                <p class="section-desc">우리는 기계가 아니라, 당신의 '눈'을 원합니다</p>
+            </div>
+
+            <div class="card">
+                <div class="quote-box">
+                    <p class="quote-text">AI가 나오면, 이제 우리는 설 자리가 없을까요?</p>
+                    <p class="quote-author">— 10년 차 그래픽 디자이너의 DM</p>
+                </div>
+
+                <p>하지만 저는 단호하게 말씀드리고 싶습니다. <strong>이 책은 AI 사용법을 외우는 책이 아닙니다.</strong> 오히려 당신이 그동안 주입식으로 외워온 '정답'들을 잊게 만드는 책입니다.</p>
+
+                <div class="key-point">
+                    <div class="key-point-icon">
+                        <i data-lucide="lightbulb"></i>
+                    </div>
+                    <div>
+                        <h4>핵심 메시지</h4>
+                        <p>AI 시대에 가장 먼저 도태되는 사람은 '기술을 모르는 사람'이 아니라 <strong>'자기 색(Originality)이 없는 사람'</strong>입니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 1 ==================== -->
+        <div class="part-header part-1">
+            <span class="part-label">Part 1</span>
+            <h2 class="part-title">창작의 뿌리</h2>
+            <p class="part-subtitle">왜 나만의 색인가</p>
+        </div>
+
+        <!-- Chapter 1 -->
+        <section class="chapter" id="ch1">
+            <div class="chapter-header">
+                <div class="chapter-num">1</div>
+                <h3 class="chapter-title">주입식 교육이 지워버린 것들</h3>
+                <p class="chapter-subtitle">"사과는 빨간색, 하늘은 파란색"이라는 프레임 깨기</p>
+            </div>
+            <div class="chapter-content">
+                <p>잠시 눈을 감고 '꽃'을 한 송이 그려보세요. 혹시 동그라미 하나를 그리고, 그 주변에 올록볼록한 꽃잎 다섯 장을 붙이지 않았나요?</p>
+
+                <p>신기하게도 대한민국 성인 남녀 100명에게 꽃을 그리라고 하면, <strong>90명은 거의 비슷한 모양</strong>을 그립니다. 이것이 바로 '주입식 교육'이 남긴 가장 무서운 흔적, <strong>'정답 찾기' 본능</strong>입니다.</p>
+
+                <div class="key-point">
+                    <div class="key-point-icon">
+                        <i data-lucide="alert-triangle"></i>
+                    </div>
+                    <div>
+                        <h4>핵심 문제</h4>
+                        <p>우리는 '내가 느낀 것'을 표현하는 법이 아니라, '남들이 정답이라고 합의한 것'을 재현하는 법을 훈련받았습니다.</p>
+                    </div>
+                </div>
+
+                <div class="key-point">
+                    <div class="key-point-icon">
+                        <i data-lucide="bot"></i>
+                    </div>
+                    <div>
+                        <h4>AI와의 관계</h4>
+                        <p>'안전하고 평균적인 창작'은 AI가 가장 잘하는 영역입니다. 프레임 안에 머물면 대체되지만, <strong>프레임 밖(고유한 시각)으로 나오면 대체 불가능</strong>해집니다.</p>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-title">
+                        <i data-lucide="bookmark" style="width: 20px; height: 20px;"></i>
+                        핵심 요약
+                    </div>
+                    <p class="summary-text">"타인의 정답지를 찢어라. 오답은 없다, 다른 시각만 있을 뿐."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 2 -->
+        <section class="chapter" id="ch2">
+            <div class="chapter-header">
+                <div class="chapter-num">2</div>
+                <h3 class="chapter-title">타인의 인정 vs 자기 인정</h3>
+                <p class="chapter-subtitle">인정은 구하는 것이 아니라, 나다움 끝에 따라오는 것이다</p>
+            </div>
+            <div class="chapter-content">
+                <p>우리는 매일 아침 눈을 뜨자마자 '성적표'를 확인합니다. 인스타그램에 올린 작업물의 좋아요 개수, 클라이언트의 피드백 메일, 동료들의 반응을 말이죠.</p>
+
+                <div class="grid-2">
+                    <div class="mini-card highlight-red">
+                        <h4>❌ 잘못된 순서</h4>
+                        <p>타인이 좋아할 만한 것을 만든다 → 인정받는다 → 자신감이 생긴다</p>
+                        <code>결과: 카멜레온이 되어 자기 색을 잃는다</code>
+                    </div>
+                    <div class="mini-card highlight-green">
+                        <h4>✓ 올바른 순서</h4>
+                        <p>나를 먼저 인정한다 → 나다운 것을 만든다 → 진짜 인정이 따라온다</p>
+                        <code>결과: 대체 불가능한 스타일이 탄생</code>
+                    </div>
+                </div>
+
+                <div class="key-point">
+                    <div class="key-point-icon">
+                        <i data-lucide="database"></i>
+                    </div>
+                    <div>
+                        <h4>데이터의 전환</h4>
+                        <p>AI가 학습한 '외부 데이터(트렌드)'와 경쟁하지 마라. AI가 절대 가질 수 없는 <strong>당신만의 '내부 데이터(취향, 경험)'</strong>를 믿어라.</p>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-title">
+                        <i data-lucide="bookmark" style="width: 20px; height: 20px;"></i>
+                        핵심 요약
+                    </div>
+                    <p class="summary-text">"인정은 구하는 것이 아니라, 나다움 끝에 자연스럽게 따라오는 것이다."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 3 -->
+        <section class="chapter" id="ch3">
+            <div class="chapter-header">
+                <div class="chapter-num">3</div>
+                <h3 class="chapter-title">AI는 위협인가, 파트너인가</h3>
+                <p class="chapter-subtitle">당신의 상상을 가로막는 육체의 한계를 허무는 로켓</p>
+            </div>
+            <div class="chapter-content">
+                <p>붓이 캔버스에 닿는 순간의 묵직한 저항감, 연필이 종이를 스칠 때의 사각거리는 소리... 그 행위 자체가 주는 깊은 '몰입(Flow)'의 기쁨을 우리는 압니다.</p>
+
+                <p>하지만 우리가 좌절하는 순간은 <strong>'내 손의 속도가 내 머릿속 상상의 속도를 따라가지 못할 때'</strong>입니다.</p>
+
+                <div class="key-point">
+                    <div class="key-point-icon">
+                        <i data-lucide="rocket"></i>
+                    </div>
+                    <div>
+                        <h4>관점의 전환</h4>
+                        <p>AI는 '시간 단축' 도구가 아니라 <strong>'상상의 확장(Expansion)'</strong> 도구다. 머릿속 상상의 속도를 손이 따라가지 못할 때, AI가 그 간극을 메워준다.</p>
+                    </div>
+                </div>
+
+                <div class="quote-box">
+                    <p class="quote-text">차가운 기술(AI)과 따뜻한 인간(Soul). 이 둘은 서로 반대편에 있는 것처럼 보이지만, 사실은 서로를 간절히 원하고 있습니다.</p>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-title">
+                        <i data-lucide="bookmark" style="width: 20px; height: 20px;"></i>
+                        핵심 요약
+                    </div>
+                    <p class="summary-text">"AI는 당신의 상상을 가로막는 육체의 한계를 허무는 로켓이다."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 4 -->
+        <section class="chapter" id="ch4">
+            <div class="chapter-header">
+                <div class="chapter-num">4</div>
+                <h3 class="chapter-title">레퍼런스의 진실</h3>
+                <p class="chapter-subtitle">그것은 '커닝 페이퍼'가 아니라 내 감각의 '통역기'다</p>
+            </div>
+            <div class="chapter-content">
+                <p>새로운 프로젝트를 시작할 때, 빈 화면(Blank Canvas) 앞에서 막막함을 느껴본 적이 있나요? 많은 창작자들이 레퍼런스를 보는 행위를 '커닝(Cheating)'과 비슷하게 생각합니다.</p>
+
+                <div class="key-point">
+                    <div class="key-point-icon">
+                        <i data-lucide="map"></i>
+                    </div>
+                    <div>
+                        <h4>레퍼런스의 본질</h4>
+                        <p>레퍼런스는 베껴야 할 '정답지'가 아니라, <strong>내가 가고 싶었던 목적지를 정확히 가리켜주는 '지도(Map)'</strong> 역할을 합니다.</p>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="mini-card highlight-red">
+                        <h4>❌ 잘못된 활용 (Copying)</h4>
+                        <p>"이 사진 구도가 멋지네. 나도 똑같이 해야지."</p>
+                        <code>완성된 '요리'를 그대로 가져오는 것</code>
+                    </div>
+                    <div class="mini-card highlight-green">
+                        <h4>✓ 올바른 활용 (Stealing)</h4>
+                        <p>"이 사진의 '새벽녘 푸른 빛'이 좋다. 저 그림의 '거친 붓 터치'도 마음에 드네."</p>
+                        <code>'재료(요소)'만 훔쳐오는 것</code>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-title">
+                        <i data-lucide="bookmark" style="width: 20px; height: 20px;"></i>
+                        핵심 요약
+                    </div>
+                    <p class="summary-text">"커닝하지 말고 훔쳐라. 그리고 당신의 냄비에 넣어라."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 2 ==================== -->
+        <div class="part-header part-2">
+            <span class="part-label">Part 2</span>
+            <h2 class="part-title">나를 발견하는 여정</h2>
+            <p class="part-subtitle">나만의 색 찾기</p>
+        </div>
+
+        <!-- Chapter 5 -->
+        <section class="chapter" id="ch5">
+            <div class="chapter-header">
+                <div class="chapter-num">5</div>
+                <h3 class="chapter-title">무의식의 힘을 믿어라</h3>
+                <p class="chapter-subtitle">'가을'을 검색하지 마라, 1초의 직감으로 반응하라</p>
+            </div>
+            <div class="chapter-content">
+                <p>검색창을 열고 "가을"이라고 쳐보세요. 화면 가득 붉은 단풍, 노란 은행잎, 트렌치코트를 입은 사람이 쏟아져 나올 것입니다.</p>
+
+                <p>우리가 의식적으로 키워드를 떠올리는 순간, 우리는 이미 사회가 정의해 놓은 거대한 <strong>'고정관념의 데이터베이스'</strong>에 접속하게 됩니다.</p>
+
+                <div class="key-point">
+                    <div class="key-point-icon">
+                        <i data-lucide="brain"></i>
+                    </div>
+                    <div>
+                        <h4>무의식적 수집 (Unconscious Collection)</h4>
+                        <p>검색창에 단어를 입력하지 마세요. 목적지 없이 항해를 시작하세요. <strong>무의식은 프레임을 모릅니다.</strong></p>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="mini-card highlight-green">
+                        <h4>✓ 저장 (O)</h4>
+                        <p>0.1초: (눈이 커지며) 앗!</p>
+                        <code>직감적으로 심장이 반응</code>
+                    </div>
+                    <div class="mini-card highlight-red">
+                        <h4>❌ 패스 (X)</h4>
+                        <p>1초 이상: 음... 괜찮은 것 같은데...</p>
+                        <code>이성이 개입한 가짜 취향</code>
+                    </div>
+                </div>
+
+                <div class="mission-box">
+                    <div class="mission-title">
+                        <i data-lucide="target" style="width: 20px; height: 20px;"></i>
+                        실전 미션: 무의식 사냥
+                    </div>
+                    <ol class="mission-list">
+                        <li>타이머를 5분에 맞추세요</li>
+                        <li>핀터레스트나 인스타그램(탐색 탭)을 켭니다</li>
+                        <li><strong>키워드 검색 금지.</strong> 그냥 뜨는 피드를 봅니다</li>
+                        <li><strong>생각 끄기.</strong> 멍 때리듯이 봅니다</li>
+                        <li><strong>1초 룰 적용.</strong> 1초 만에 눈길을 사로잡는 이미지만 저장</li>
+                        <li><strong>목표:</strong> 5분 동안 최소 30장 모으기</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 6 -->
+        <section class="chapter" id="ch6">
+            <div class="chapter-header">
+                <div class="chapter-num">6</div>
+                <h3 class="chapter-title">7단계 창작 프로세스</h3>
+                <p class="chapter-subtitle">감각(Sensing)에서 구현(Creating)까지, 영감이 작품이 되는 경로</p>
+            </div>
+            <div class="chapter-content">
+                <div class="quote-box">
+                    <p class="quote-text">저는 영감을 받을 때 글로 적어 놓습니다. 그걸 토대로 확장시켜서 기획을 하고 프롬프트를 만들고 시각화합니다.</p>
+                    <p class="quote-author">— Baene</p>
+                </div>
+
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <div>
+                            <h4>Sensing (감각의 포착)</h4>
+                            <p>"무엇을 보았는가?"가 아니라 "무엇을 느꼈는가?" - 눈으로만 보지 말고 오감으로 세상을 경험하세요.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <div>
+                            <h4>Translating (언어화)</h4>
+                            <p>찰나의 감각이 휘발되기 전에 붙잡아두세요. 가장 좋은 그물은 '글'입니다.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <div>
+                            <h4>Exploring (비주얼 탐색)</h4>
+                            <p>내 글에서 느낀 '무드'를 시각적으로 찾습니다. 1초 룰로 20~30장을 빠르게 모으세요.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">4</div>
+                        <div>
+                            <h4>Refining (정제)</h4>
+                            <p>30장을 5~7장만 남기고 버립니다. 기준: "이 이미지들이 모여서 어떤 이야기를 하고 있는가?"</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">5</div>
+                        <div>
+                            <h4>Extracting & Planning (추출 & 기획)</h4>
+                            <p>감각 노트와 레퍼런스를 AI(Gemini)와 공유하며, 새로운 퍼즐(프롬프트)을 설계합니다.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">6</div>
+                        <div>
+                            <h4>Creating (구현)</h4>
+                            <p>탄탄한 기획을 바탕으로 AI 도구를 디렉팅합니다. 구도, 앵글 등 구체적인 시각 언어로 지시하세요.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">7</div>
+                        <div>
+                            <h4>Completing (완성)</h4>
+                            <p>완성된 이미지를 보며 글을 다듬습니다. 이미지와 글이 서로 영감을 주고받으며 작품으로 태어납니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 7 -->
+        <section class="chapter" id="ch7">
+            <div class="chapter-header">
+                <div class="chapter-num">7</div>
+                <h3 class="chapter-title">나만의 시각 라이브러리 구축</h3>
+                <p class="chapter-subtitle">핀터레스트가 없던 시절, 15살의 내가 이미지를 소유했던 법</p>
+            </div>
+            <div class="chapter-content">
+                <p>저의 수집 습관은 핀터레스트가 생기기 훨씬 전, <strong>열다섯 살 때부터</strong> 시작되었습니다. 소유할 수 없었기 때문에, 마음에 드는 이미지를 만나면 한참을 들여다봤습니다.</p>
+
+                <div class="key-point">
+                    <div class="key-point-icon">
+                        <i data-lucide="eye"></i>
+                    </div>
+                    <div>
+                        <h4>도구는 변해도 '눈'은 변하지 않는다</h4>
+                        <p>15살의 붓터치 관찰이 지금의 프롬프트 분석으로 이어집니다. 세상의 아름다움을 발견하고 분석하려는 <strong>'집요한 눈'</strong>은 변하지 않았습니다.</p>
+                    </div>
+                </div>
+
+                <div class="quote-box">
+                    <p class="quote-text">진짜 요리 고수들은 배가 고플 때 장을 보러 가지 않습니다. 평소에 시장을 돌며 '제철 재료'를 미리 사둡니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 3 ==================== -->
+        <div class="part-header part-3">
+            <span class="part-label">Part 3</span>
+            <h2 class="part-title">나노바나나와 협업하기</h2>
+            <p class="part-subtitle">프롬프트의 기초</p>
+        </div>
+
+        <section class="section">
+            <div class="key-point" style="border-left-color: var(--memphis-yellow);">
+                <div class="key-point-icon" style="background: var(--memphis-yellow);">
+                    <i data-lucide="alert-circle"></i>
+                </div>
+                <div>
+                    <h4>기능보다 원리가 먼저입니다</h4>
+                    <p>AI 기술은 매일 업데이트됩니다. 이 책에서는 금방 변해버릴 '기능적 사용법'은 다루지 않습니다. 대신 <strong>10년이 지나도 변하지 않을 'AI와 대화하는 구조적 원리'</strong>를 다룹니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 8 -->
+        <section class="chapter" id="ch8">
+            <div class="chapter-header">
+                <div class="chapter-num">8</div>
+                <h3 class="chapter-title">나노바나나 시작하기</h3>
+                <p class="chapter-subtitle">복잡한 조종석이 아니라, 심플한 대화창입니다</p>
+            </div>
+            <div class="chapter-content">
+                <p>처음 AI 이미지 생성 도구를 접하는 분들이 가장 먼저 느끼는 감정은 '당혹감'입니다. 하지만 나노바나나를 켜보면 의외로 허전합니다.</p>
+
+                <p><strong>그냥 긴 빈칸(Input Bar) 하나가 깜빡거리고 있을 뿐입니다.</strong> 마치 카카오톡 대화창처럼요.</p>
+
+                <div class="key-point">
+                    <div class="key-point-icon">
+                        <i data-lucide="message-circle"></i>
+                    </div>
+                    <div>
+                        <h4>AI 툴의 본질</h4>
+                        <p>이것은 포토샵처럼 수천 개의 기능을 외워야 하는 복잡한 '조종석'이 아니라, 누군가와 이야기를 나누는 <strong>'대화창'</strong>입니다.</p>
+                    </div>
+                </div>
+
+                <div class="prompt-box">
+                    <div class="prompt-header">
+                        <span class="prompt-label">
+                            <i data-lucide="terminal" style="width: 16px; height: 16px;"></i>
+                            첫 번째 대화
+                        </span>
+                    </div>
+                    <div class="prompt-body">
+                        <p class="prompt-text">사과 사진 만들어줘</p>
+                    </div>
+                </div>
+
+                <p>꽤 그럴듯한 사과가 나옵니다. 하지만 어딘가 심심하죠? <strong>AI는 그림을 그리는 손은 빠르지만, 무엇을 그려야 할지 결정하는 뇌는 없습니다.</strong></p>
+            </div>
+        </section>
+
+        <!-- Chapter 9 -->
+        <section class="chapter" id="ch9">
+            <div class="chapter-header">
+                <div class="chapter-num">9</div>
+                <h3 class="chapter-title">프롬프트 해부학</h3>
+                <p class="chapter-subtitle">주문(Spell)이 아니라 구조(Structure)다</p>
+            </div>
+            <div class="chapter-content">
+                <p>인터넷에 보면 10줄이 넘는 엄청나게 긴 프롬프트를 보며 기가 죽는 분들이 많습니다.</p>
+
+                <p>하지만 여기서 오해하지 말아야 할 것이 있습니다. <strong>프롬프트는 마법 주문(Spell)이 아닙니다. 구조(Structure)입니다.</strong></p>
+
+                <h4 style="margin: var(--space-lg) 0 var(--space-md); color: var(--memphis-pink); font-size: 1.2rem;">🔬 프롬프트의 5대 장기</h4>
+
+                <div class="anatomy-grid">
+                    <div class="anatomy-card">
+                        <h4>
+                            Subject
+                            <span class="anatomy-tag">뼈대</span>
+                        </h4>
+                        <p>그림의 중심이 되는 피사체. 무엇을 그릴 것인가?</p>
+                        <span class="anatomy-example">A falling leaf</span>
+                    </div>
+                    <div class="anatomy-card">
+                        <h4>
+                            Style
+                            <span class="anatomy-tag">피부</span>
+                        </h4>
+                        <p>그림의 겉면을 감싸는 화풍.</p>
+                        <span class="anatomy-example">Cinematic film photography</span>
+                    </div>
+                    <div class="anatomy-card">
+                        <h4>
+                            Mood
+                            <span class="anatomy-tag">공기</span>
+                        </h4>
+                        <p>그림 전체를 감싸는 감정적 온도.</p>
+                        <span class="anatomy-example">Melancholic, Nostalgic</span>
+                    </div>
+                    <div class="anatomy-card">
+                        <h4>
+                            Lighting
+                            <span class="anatomy-tag">온도</span>
+                        </h4>
+                        <p>시공간을 설명하는 빛과 색.</p>
+                        <span class="anatomy-example">Golden hour sunlight</span>
+                    </div>
+                    <div class="anatomy-card">
+                        <h4>
+                            Detail
+                            <span class="anatomy-tag">시점</span>
+                        </h4>
+                        <p>카메라의 위치와 질감의 디테일.</p>
+                        <span class="anatomy-example">Low angle, Close-up</span>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: var(--space-xl);">
+                    <div class="card-header">
+                        <div class="card-icon purple">
+                            <i data-lucide="layers" style="width: 24px; height: 24px;"></i>
+                        </div>
+                        <div>
+                            <h4 class="card-title">디테일의 층위 (Layering)</h4>
+                            <p class="card-desc">기획이 디테일할수록 프롬프트도 깊어진다</p>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: var(--space-sm);">Level 1. 기본 층 (소재 중심)</p>
+                    <div class="prompt-box">
+                        <div class="prompt-body">
+                            <p class="prompt-text">An elderly woman waiting at a bus stop.</p>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: var(--space-sm);">Level 2. 스타일과 조명의 층</p>
+                    <div class="prompt-box">
+                        <div class="prompt-body">
+                            <p class="prompt-text">An elderly woman waiting at a bus stop, street photography style, late afternoon golden light, candid moment.</p>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.9rem; color: var(--memphis-pink); margin-bottom: var(--space-sm);">Level 3. 나만의 서사와 디테일의 층 ⭐</p>
+                    <div class="prompt-box">
+                        <div class="prompt-body">
+                            <p class="prompt-text">Street photography, elegant elderly Italian woman in vintage mink coat waiting at bus stop, late afternoon, Loreto area, shot with 85mm lens through passing tram window, motion blur, plastic shopping bags at feet, pearl earrings visible, fleeting glimpse, contrast of elegance and everyday life.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 10 -->
+        <section class="chapter" id="ch10">
+            <div class="chapter-header">
+                <div class="chapter-num">10</div>
+                <h3 class="chapter-title">나만의 프롬프트 사전 만들기</h3>
+                <p class="chapter-subtitle">성공한 프롬프트를 자산으로 만드는 아카이빙 기술</p>
+            </div>
+            <div class="chapter-content">
+                <div class="key-point">
+                    <div class="key-point-icon">
+                        <i data-lucide="gem"></i>
+                    </div>
+                    <div>
+                        <h4>성공한 프롬프트는 자산이다</h4>
+                        <p>요리사가 자신만의 비법 소스 레시피를 금고에 보관하듯, <strong>성공한 프롬프트 조합을 반드시 기록</strong>해두세요.</p>
+                    </div>
+                </div>
+
+                <h4 style="margin: var(--space-xl) 0 var(--space-md); color: var(--memphis-pink); font-size: 1.2rem;">🔐 배네의 시그니처 코드</h4>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon blue">
+                            <i data-lucide="camera" style="width: 24px; height: 24px;"></i>
+                        </div>
+                        <div>
+                            <h4 class="card-title">The Mechanical Eye</h4>
+                            <p class="card-desc">기계적 눈으로 '진실'을 담다</p>
+                        </div>
+                    </div>
+
+                    <p>AI 특유의 '매끈한 플라스틱 느낌'을 없애고, 사람 냄새나는 질감을 만들기 위해 <strong>구체적인 카메라/렌즈 스펙</strong>을 입력합니다.</p>
+
+                    <div class="prompt-box">
+                        <div class="prompt-header">
+                            <span class="prompt-label">
+                                <i data-lucide="code" style="width: 16px; height: 16px;"></i>
+                                배네의 실제 코드
+                            </span>
+                            <button class="prompt-copy" onclick="copyPrompt(this)">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i>
+                                복사
+                            </button>
+                        </div>
+                        <div class="prompt-body">
+                            <p class="prompt-text">...shot with Leica M11 camera, 50mm Summilux lens at f/1.4, close-up portrait, soft window light creating gentle shadows, raw authentic beauty, film grain...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon pink">
+                            <i data-lucide="zap" style="width: 24px; height: 24px;"></i>
+                        </div>
+                        <div>
+                            <h4 class="card-title">The Clash</h4>
+                            <p class="card-desc">현실과 초현실의 충돌</p>
+                        </div>
+                    </div>
+
+                    <p>이미지에 깊은 '감정'을 넣기 위해 상반된 두 개념을 섞어 씁니다. <strong style="color: var(--memphis-yellow);">BUT:</strong>이라는 전환점을 사용합니다.</p>
+
+                    <div class="prompt-box">
+                        <div class="prompt-header">
+                            <span class="prompt-label">
+                                <i data-lucide="code" style="width: 16px; height: 16px;"></i>
+                                배네의 실제 코드
+                            </span>
+                            <button class="prompt-copy" onclick="copyPrompt(this)">
+                                <i data-lucide="copy" style="width: 14px; height: 14px;"></i>
+                                복사
+                            </button>
+                        </div>
+                        <div class="prompt-body">
+                            <p class="prompt-text">...documentary style raw and unfiltered, BUT: multiple exposures bleeding through, past and present overlapping subtly...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon yellow">
+                            <i data-lucide="folder" style="width: 24px; height: 24px;"></i>
+                        </div>
+                        <div>
+                            <h4 class="card-title">블록 단위 저장법</h4>
+                            <p class="card-desc">프롬프트를 레고 블럭처럼 쪼개서 저장하세요</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="mini-card">
+                            <h4>📷 Camera & Lens Box</h4>
+                            <code>Leica M11, f/1.4, 85mm, Low angle</code>
+                        </div>
+                        <div class="mini-card">
+                            <h4>🎨 Texture Box</h4>
+                            <code>Film grain, Raw authentic, Unfiltered</code>
+                        </div>
+                        <div class="mini-card">
+                            <h4>✨ Surreal FX Box</h4>
+                            <code>Multiple exposures, Ghosting</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 4 ==================== -->
+        <div class="part-header part-4">
+            <span class="part-label">Part 4</span>
+            <h2 class="part-title">실전 프로젝트</h2>
+            <p class="part-subtitle">나다움에서 시작하는 창작</p>
+        </div>
+
+        <!-- Chapter 11 -->
+        <section class="chapter" id="ch11">
+            <div class="chapter-header">
+                <div class="chapter-num">11</div>
+                <h3 class="chapter-title">프로젝트 1: 개인 시리즈</h3>
+                <p class="chapter-subtitle">남들이 '매끈함'을 쫓을 때, 나는 '모공'을 그렸다</p>
+            </div>
+            <div class="chapter-content">
+                <p>제가 처음 AI 아트를 시작했을 때, 사람들의 반응은 차가웠습니다. "에이, 딱 봐도 AI네. 피부가 무슨 플라스틱 같잖아."</p>
+
+                <p>그래서 저는 남들이 <code>Perfect skin</code>을 입력할 때, 정반대의 단어들을 입력하기 시작했습니다.</p>
+
+                <p style="color: var(--memphis-pink); font-weight: 700; font-size: 1.1rem;">Pore(모공), Oil(개기름), Facial hair(솜털)</p>
+
+                <div class="prompt-box">
+                    <div class="prompt-header">
+                        <span class="prompt-label">
+                            <i data-lucide="image" style="width: 16px; height: 16px;"></i>
+                            The Raw Reality
+                        </span>
+                        <button class="prompt-copy" onclick="copyPrompt(this)">
+                            <i data-lucide="copy" style="width: 14px; height: 14px;"></i>
+                            복사
+                        </button>
+                    </div>
+                    <div class="prompt-body">
+                        <p class="prompt-text">ultra close-up, half face portrait, every pore visible, natural skin oils, fine facial hair, unretouched, shot on Nikon Z9, NIKKOR Z MC 105mm f/2.8 VR S, window light, raw beauty documentation</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon green">
+                            <i data-lucide="scan" style="width: 24px; height: 24px;"></i>
+                        </div>
+                        <div>
+                            <h4 class="card-title">프롬프트 해부</h4>
+                        </div>
+                    </div>
+
+                    <div class="key-point">
+                        <div class="key-point-icon" style="background: var(--memphis-pink);">
+                            <i data-lucide="aperture"></i>
+                        </div>
+                        <div>
+                            <h4>The Macro Lens (기술적 승부수)</h4>
+                            <p><code>NIKKOR Z MC 105mm f/2.8 VR S</code> - 이 '매크로 렌즈'를 보는 순간 AI는 '현미경 모드'로 전환합니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="key-point">
+                        <div class="key-point-icon" style="background: var(--memphis-blue);">
+                            <i data-lucide="droplets"></i>
+                        </div>
+                        <div>
+                            <h4>Biological Reality (생물학적 진실)</h4>
+                            <p><code>Natural skin oils</code>는 빛을 반사시켜 3D 입체감을, <code>Fine facial hair</code>는 '인형'이 아니라 '사람'을 만듭니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 12 -->
+        <section class="chapter" id="ch12">
+            <div class="chapter-header">
+                <div class="chapter-num">12</div>
+                <h3 class="chapter-title">프로젝트 2: 기술 너머의 사람을 보다</h3>
+                <p class="chapter-subtitle">화려한 노이즈 속에서 길을 잃지 않는 법</p>
+            </div>
+            <div class="chapter-content">
+                <p>AI 영상 기술이 폭발적으로 발전하던 때, SNS를 켜면 온통 화려하고, 초현실적이고, 자극적인 영상들이 넘쳐났습니다.</p>
+
+                <p>그때 저는 모니터를 끄고 스스로에게 물었습니다.</p>
+
+                <div class="quote-box">
+                    <p class="quote-text">너는 AI로 진짜 하고 싶은 게 뭐야?</p>
+                </div>
+
+                <p>제가 진짜 사랑했던 것은 '화려한 기술'이 아니라, 그 기술 너머에 있는 <strong>'사람들의 삶'</strong>이었습니다.</p>
+
+                <div class="key-point">
+                    <div class="key-point-icon">
+                        <i data-lucide="heart"></i>
+                    </div>
+                    <div>
+                        <h4>나의 결심</h4>
+                        <p>남들이 다 화려한 판타지를 만들 때, 나는 우리의 지극히 평범한 일상을 이야기하자. <strong>AI라는 도구로 가장 인간적인 온기를 그려보자.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 13 -->
+        <section class="chapter" id="ch13">
+            <div class="chapter-header">
+                <div class="chapter-num">13</div>
+                <h3 class="chapter-title">프로젝트 3: 나만의 스토리보드 만들기</h3>
+                <p class="chapter-subtitle">'WOMAN BEING', 지친 당신에게 건네는 위로</p>
+            </div>
+            <div class="chapter-content">
+                <p>화가가 붓을 든다고 해서 모두가 명작을 그리는 것은 아닙니다. <strong>붓끝에 화가의 '감정'이 실릴 때 비로소 예술이 됩니다.</strong></p>
+
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="step-num" style="background: var(--memphis-pink);">1</div>
+                        <div>
+                            <h4>Step 1. 기획 - 내 안의 감정을 마주하다</h4>
+                            <p><strong>나의 감정:</strong> "누구보다 치열하게 살고 있는데, 정작 '박민지'라는 내 존재는 점점 투명해지는 것 같아."</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num" style="background: var(--memphis-blue);">2</div>
+                        <div>
+                            <h4>Step 2. 시각화 - 감정을 프롬프트로 번역</h4>
+                            <p>예쁜 그림이 아니라 <strong>'내 감정의 온도와 질감'</strong>을 구현하는 것이 목표입니다.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num" style="background: var(--memphis-yellow);">3</div>
+                        <div>
+                            <h4>Step 3. 스토리텔링 - 나에게 건네는 독백</h4>
+                            <p>이미지 위에 진심을 꾹꾹 눌러 담아 씁니다. 감정 → 이미지 → 글 = <strong>이야기</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mission-box">
+                    <div class="mission-title">
+                        <i data-lucide="pen-tool" style="width: 20px; height: 20px;"></i>
+                        Final Mission: 나의 감정 스토리보드 만들기
+                    </div>
+                    <ol class="mission-list">
+                        <li><strong>감정 (Emotion):</strong> 지금 느끼는 솔직한 감정은 무엇인가요?</li>
+                        <li><strong>은유 (Metaphor):</strong> 그 감정을 시각화한다면 어떤 장면인가요?</li>
+                        <li><strong>기록 (Story):</strong> 노트에 그 감정에 대한 생각을 한 줄 적어보세요</li>
+                        <li>AI와 대화하며 스토리를 구상하고 프롬프트를 만들어보세요</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 5 ==================== -->
+        <div class="part-header part-5">
+            <span class="part-label">Part 5</span>
+            <h2 class="part-title">Between Soul</h2>
+            <p class="part-subtitle">창작자로 살아가기</p>
+        </div>
+
+        <!-- Chapter 14 -->
+        <section class="chapter" id="ch14">
+            <div class="chapter-header">
+                <div class="chapter-num">14</div>
+                <h3 class="chapter-title">도구는 변하지만, 시선은 남는다</h3>
+                <p class="chapter-subtitle">나노바나나가 사라져도 당신이 대체 불가능한 이유</p>
+            </div>
+            <div class="chapter-content">
+                <p>기술은 무서울 정도로 빠르게 변합니다. 그때가 되면 우리가 배운 프롬프트 공식은 쓸모가 없어질까요?</p>
+
+                <p>저는 단호하게 <strong>"아니요"</strong>라고 말합니다.</p>
+
+                <div class="key-point">
+                    <div class="key-point-icon">
+                        <i data-lucide="eye"></i>
+                    </div>
+                    <div>
+                        <h4>당신만의 '고유 자산'</h4>
+                        <p>• 거친 피부에서 아름다움을 발견하는 <strong>'취향'</strong><br>
+                        • 소음과 향기가 섞인 거리를 포착하는 <strong>'관찰력'</strong><br>
+                        • 화려함 대신 본질을 선택하는 <strong>'철학'</strong></p>
+                    </div>
+                </div>
+
+                <div class="quote-box">
+                    <p class="quote-text">모두가 "YES"라고 하는 트렌드에 "NO"라고 말하는 그 삐딱한 시선에서 '새로운 장르'가 태어납니다.</p>
+                </div>
+
+                <p><strong>오퍼레이터가 되지 말고, 디렉터가 되어라.</strong> 디렉터는 "어떤 붓을 쓸까?"가 아니라, "이 시대를 향해 무엇을 말할까?"를 고민하는 사람입니다.</p>
+            </div>
+        </section>
+
+        <!-- Chapter 15 -->
+        <section class="chapter" id="ch15">
+            <div class="chapter-header">
+                <div class="chapter-num">15</div>
+                <h3 class="chapter-title">계속되는 실험과 연대</h3>
+                <p class="chapter-subtitle">혼자가 아니라 함께, 모니터 밖으로</p>
+            </div>
+            <div class="chapter-content">
+                <p>저는 여전히 카페 구석에 앉아 사람들을 관찰합니다. AI라는 최첨단 도구를 쓰지만, 제 시선은 가장 아날로그적인 <strong>'사람의 삶'</strong>을 향해 있습니다.</p>
+
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <h4>
+                            <i data-lucide="frame" style="width: 20px; height: 20px; color: var(--memphis-pink);"></i>
+                            전시회 (Exhibition)
+                        </h4>
+                        <p>픽셀로 만든 이미지들을 종이와 캔버스라는 물성으로 인쇄하여, 관객들과 직접 소통</p>
+                    </div>
+                    <div class="mini-card">
+                        <h4>
+                            <i data-lucide="film" style="width: 20px; height: 20px; color: var(--memphis-blue);"></i>
+                            숏츠 무비 (Shorts Movie)
+                        </h4>
+                        <p>멈춰 있는 이미지를 넘어, 찰나의 순간들이 연결된 영상으로 일상을 기록</p>
+                    </div>
+                </div>
+
+                <div class="key-point">
+                    <div class="key-point-icon">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div>
+                        <h4>결이 맞는 사람들과의 연대</h4>
+                        <p>혼자 골방에서 AI와 씨름하지 마세요. 자신의 작업물을 세상에 공유하고, 나와 결이 맞는 동료를 찾으세요. <strong>기술은 차갑지만, 그 기술로 만난 '연대'는 그 무엇보다 뜨겁습니다.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Epilogue -->
+        <section class="section" id="epilogue">
+            <div class="section-header">
+                <div class="section-tag">
+                    <i data-lucide="heart" style="width: 16px; height: 16px;"></i>
+                    EPILOGUE
+                </div>
+                <h2 class="section-title">에필로그</h2>
+                <p class="section-desc">당신의 'Between Soul'을 찾아서</p>
+            </div>
+
+            <div class="card">
+                <p>'Between Soul'은 기술(Tech)과 영혼(Soul) 사이, 그 어딘가에 우리가 서 있다는 뜻입니다.</p>
+
+                <p>어떤 날은 기술이 너무 어려워 좌절할 수도 있고, 어떤 날은 내 영혼이 고갈되어 막막할 수도 있습니다. 하지만 그 '사이(Between)'에서 끊임없이 균형을 잡으려는 노력, <strong>그 자체가 바로 예술입니다.</strong></p>
+
+                <div class="quote-box">
+                    <p class="quote-text">부디, 기술에 압도당하지 마세요. 대중의 흐름에 휩쓸리지 말고, 당신만이 볼 수 있는 세상을 마음껏 보여주세요.<br><br>저는 언제나 그곳에서, 당신의 작품을 기다리고 있겠습니다.</p>
+                    <p class="quote-author">— 제주에서, 배네 박민지 드림</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appendix -->
+        <section class="section" id="appendix">
+            <div class="section-header">
+                <div class="section-tag">
+                    <i data-lucide="flask-conical" style="width: 16px; height: 16px;"></i>
+                    APPENDIX
+                </div>
+                <h2 class="section-title">배네 프롬프트 랩</h2>
+                <p class="section-desc">책 속의 영감을 내 것으로 만드는 공간</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon orange">
+                        <i data-lucide="beaker" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <div>
+                        <h4 class="card-title">이 책은 '원리'를, 랩은 '실전'을 다룹니다</h4>
+                    </div>
+                </div>
+
+                <p><strong>&lt;배네 프롬프트 랩&gt;</strong>은 책에서 다룬 내용들을 여러분이 직접 실행해 볼 수 있도록 돕는 온라인 리소스 센터입니다.</p>
+
+                <div class="key-point">
+                    <div class="key-point-icon" style="background: var(--memphis-orange);">
+                        <i data-lucide="archive"></i>
+                    </div>
+                    <div>
+                        <h4>프롬프트 해부학 아카이브</h4>
+                        <p>WOMAN BEING 시리즈, 극사실주의 포트레이트 등 책 속의 모든 이미지와 프롬프트 원본을 복사해서 바로 사용할 수 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="anatomy-grid">
+                <div class="anatomy-card">
+                    <h4>
+                        <i data-lucide="instagram" style="width: 20px; height: 20px; color: var(--memphis-pink);"></i>
+                        Instagram
+                    </h4>
+                    <p>@baene.studio</p>
+                </div>
+                <div class="anatomy-card">
+                    <h4>
+                        <i data-lucide="at-sign" style="width: 20px; height: 20px; color: var(--memphis-blue);"></i>
+                        Threads
+                    </h4>
+                    <p>@baene.studio</p>
+                </div>
+                <div class="anatomy-card">
+                    <h4>
+                        <i data-lucide="globe" style="width: 20px; height: 20px; color: var(--memphis-yellow);"></i>
+                        Website
+                    </h4>
+                    <p>baene.kr</p>
+                </div>
+                <div class="anatomy-card">
+                    <h4>
+                        <i data-lucide="mail" style="width: 20px; height: 20px; color: var(--memphis-green);"></i>
+                        E-Mail
+                    </h4>
+                    <p>contact@baene.kr</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-brand">Between Soul</div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">
+                    <i data-lucide="instagram" style="width: 18px; height: 18px;"></i>
+                    Instagram
+                </a>
+                <a href="#" class="footer-link">
+                    <i data-lucide="globe" style="width: 18px; height: 18px;"></i>
+                    Website
+                </a>
+                <a href="#" class="footer-link">
+                    <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+                    Contact
+                </a>
+            </div>
+            <p class="footer-copyright">
+                Copyright © 2025 by Park Minji (Baene). All rights reserved.
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Toggle sidebar
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Toggle part expansion
+        function togglePart(partId) {
+            const part = document.getElementById(partId);
+            part.classList.toggle('expanded');
+        }
+
+        // Navigate to section
+        function goTo(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+                // Close sidebar on mobile
+                if (window.innerWidth <= 1024) {
+                    document.getElementById('sidebar').classList.remove('open');
+                }
+            }
+        }
+
+        // Copy prompt
+        function copyPrompt(btn) {
+            const promptBox = btn.closest('.prompt-box');
+            const text = promptBox.querySelector('.prompt-text').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i data-lucide="check" style="width: 14px; height: 14px;"></i> 완료';
+                btn.style.background = 'var(--memphis-green)';
+                lucide.createIcons();
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.style.background = '';
+                    lucide.createIcons();
+                }, 2000);
+            });
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (window.innerWidth <= 1024 &&
+                !sidebar.contains(e.target) &&
+                !toggle.contains(e.target) &&
+                sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // Active navigation on scroll
+        const chapters = document.querySelectorAll('.chapter[id], .section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            chapters.forEach(chapter => {
+                const rect = chapter.getBoundingClientRect();
+                if (rect.top <= 200) {
+                    current = chapter.id;
+                }
+            });
+            document.querySelectorAll('.nav-chapter').forEach(ch => {
+                ch.style.color = '';
+                ch.style.background = '';
+            });
+            const activeChapter = document.querySelector(`.nav-chapter[onclick*="${current}"]`);
+            if (activeChapter) {
+                activeChapter.style.color = 'var(--memphis-pink)';
+                activeChapter.style.background = 'rgba(255,107,157,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
